@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat with David's AI Assistant | David Briggs</title>
+    <meta name="description" content="Chat with David Briggs' AI assistant to learn about his skills, projects, and expertise in web development, mobile apps, and game development.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-tertiary: #f1f5f9;
+            --bg-card: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --accent-primary: #6366f1;
+            --accent-secondary: #8b5cf6;
+            --accent-gradient: linear-gradient(135deg, #6366f1, #8b5cf6);
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+            --user-msg-bg: linear-gradient(135deg, #6366f1, #8b5cf6);
+            --bot-msg-bg: #f1f5f9;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --bg-card: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --accent-primary: #818cf8;
+            --accent-secondary: #a78bfa;
+            --accent-gradient: linear-gradient(135deg, #818cf8, #a78bfa);
+            --border-color: #334155;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.3);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.3);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.3);
+            --bot-msg-bg: #334155;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            height: 100vh;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .chat-header {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+            flex-shrink: 0;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .back-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--bg-secondary);
+            border: none;
+            color: var(--text-primary);
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: var(--accent-primary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .bot-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--accent-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .bot-info h1 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.15rem;
+        }
+
+        .bot-status {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #10b981;
+            animation: pulse-dot 2s infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .theme-toggle-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--bg-secondary);
+            border: none;
+            color: var(--text-primary);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle-btn:hover {
+            background: var(--accent-primary);
+            color: white;
+            transform: rotate(180deg);
+        }
+
+        /* Welcome Section */
+        .welcome-section {
+            padding: 1.5rem 1rem;
+            text-align: center;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            flex-shrink: 0;
+        }
+
+        .typing-container {
+            font-size: 1.1rem;
+            font-weight: 600;
+            min-height: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .typing-text {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.2rem;
+            background: var(--accent-primary);
+            animation: blink 1s infinite;
+            margin-left: 2px;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        .welcome-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        /* Quick Suggestions */
+        .quick-suggestions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            padding: 0.75rem 1rem;
+            overflow-x: auto;
+            flex-shrink: 0;
+            scrollbar-width: none;
+        }
+
+        .quick-suggestions::-webkit-scrollbar {
+            display: none;
+        }
+
+        .suggestion-chip {
+            padding: 0.4rem 0.875rem;
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .suggestion-chip:hover {
+            background: var(--accent-primary);
+            color: white;
+            border-color: var(--accent-primary);
+            transform: translateY(-2px);
+        }
+
+        /* Chat Container */
+        .chat-wrapper {
+            flex: 1;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .chat-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+            scroll-behavior: smooth;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-container::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chat-container::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+
+        .chat-container::-webkit-scrollbar-thumb {
+            background: var(--accent-gradient);
+            border-radius: 10px;
+        }
+
+        /* Messages */
+        .message {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            animation: messageSlide 0.3s ease;
+            max-width: 100%;
+        }
+
+        @keyframes messageSlide {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.user {
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: white;
+        }
+
+        .message.bot .message-avatar {
+            background: var(--accent-gradient);
+        }
+
+        .message.user .message-avatar {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+        }
+
+        .message-content {
+            max-width: calc(100% - 50px);
+            padding: 0.75rem 1rem;
+            border-radius: 16px;
+            line-height: 1.5;
+            position: relative;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .message.bot .message-content {
+            background: var(--bot-msg-bg);
+            color: var(--text-primary);
+            border-bottom-left-radius: 4px;
+        }
+
+        .message.user .message-content {
+            background: var(--user-msg-bg);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message-time {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: 0.4rem;
+        }
+
+        .message.user .message-time {
+            color: rgba(255, 255, 255, 0.7);
+            text-align: right;
+        }
+
+        /* Typing Indicator */
+        .typing-indicator {
+            display: none;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            padding: 0 1rem;
+        }
+
+        .typing-indicator.active {
+            display: flex;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 0.4rem;
+            padding: 0.75rem 1rem;
+            background: var(--bot-msg-bg);
+            border-radius: 16px;
+            border-bottom-left-radius: 4px;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--text-muted);
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-8px); }
+        }
+
+        /* Contact Links */
+        .contact-links {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-md);
+        }
+
+        .contact-link.email {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .contact-link.facebook {
+            background: #1877f2;
+        }
+
+        .contact-link.whatsapp {
+            background: #25d366;
+        }
+
+        .contact-link.github {
+            background: #333;
+        }
+
+        .contact-link:hover {
+            transform: scale(1.1);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Input Container */
+        .input-container {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border-color);
+            padding: 0.875rem 1rem;
+            box-shadow: var(--shadow-lg);
+            flex-shrink: 0;
+        }
+
+        .input-wrapper {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .message-input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 22px;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .message-input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .send-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--accent-gradient);
+            color: white;
+            border: none;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-md);
+            flex-shrink: 0;
+        }
+
+        .send-btn:hover:not(:disabled) {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .chat-header {
+                padding: 0.875rem 1rem;
+            }
+
+            .bot-info h1 {
+                font-size: 0.95rem;
+            }
+
+            .bot-status {
+                font-size: 0.7rem;
+            }
+
+            .welcome-section {
+                padding: 1.25rem 1rem;
+            }
+
+            .typing-container {
+                font-size: 1rem;
+            }
+
+            .welcome-subtitle {
+                font-size: 0.8rem;
+            }
+
+            .message-content {
+                max-width: calc(100% - 45px);
+                font-size: 0.9rem;
+            }
+
+            .suggestion-chip {
+                font-size: 0.75rem;
+            }
+
+            .contact-link {
+                width: 36px;
+                height: 36px;
+                font-size: 0.95rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .chat-header {
+                padding: 0.75rem 0.875rem;
+            }
+
+            .header-left {
+                gap: 0.5rem;
+            }
+
+            .bot-avatar {
+                width: 36px;
+                height: 36px;
+                font-size: 1rem;
+            }
+
+            .back-btn, .theme-toggle-btn {
+                width: 32px;
+                height: 32px;
+                font-size: 0.9rem;
+            }
+
+            .bot-info h1 {
+                font-size: 0.875rem;
+            }
+
+            .message-avatar {
+                width: 28px;
+                height: 28px;
+                font-size: 0.875rem;
+            }
+
+            .message-content {
+                max-width: calc(100% - 40px);
+                padding: 0.625rem 0.875rem;
+                font-size: 0.875rem;
+            }
+
+            .message-time {
+                font-size: 0.65rem;
+            }
+
+            .input-container {
+                padding: 0.75rem 0.875rem;
+            }
+
+            .message-input {
+                padding: 0.625rem 0.875rem;
+                font-size: 0.875rem;
+            }
+
+            .send-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body data-theme="light">
+    <!-- Header -->
+    <div class="chat-header">
+        <div class="header-left">
+            <button class="back-btn" onclick="goBack()">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="bot-avatar">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div class="bot-info">
+                <h1>David's AI Assistant</h1>
+                <div class="bot-status">
+                    <span class="status-dot"></span>
+                    Online & Ready
+                </div>
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="theme-toggle-btn" id="theme-toggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Welcome Section -->
+    <div class="welcome-section">
+        <div class="typing-container">
+            <span class="typing-text" id="typing-text"></span>
+            <span class="cursor"></span>
+        </div>
+        <p class="welcome-subtitle">Ask me anything about David Briggs!</p>
+    </div>
+
+    <!-- Quick Suggestions -->
+    <div class="quick-suggestions" id="quick-suggestions">
+        <div class="suggestion-chip">Tell me about David</div>
+        <div class="suggestion-chip">What are his skills?</div>
+        <div class="suggestion-chip">Show me his projects</div>
+        <div class="suggestion-chip">How can I contact him?</div>
+        <div class="suggestion-chip">What's he working on?</div>
+    </div> 
+
+    <!-- Chat Wrapper -->
+    <div class="chat-wrapper">
+        <!-- Chat Container -->
+        <div class="chat-container" id="chat-container">
+            <!-- Messages will be added here dynamically -->
+        </div>
+
+        <!-- Typing Indicator -->
+        <div class="typing-indicator" id="typing-indicator">
+            <div class="message-avatar">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div class="typing-dots">
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Input Container -->
+    <div class="input-container">
+        <div class="input-wrapper">
+            <input 
+                type="text" 
+                class="message-input" 
+                id="message-input" 
+                placeholder="Type your message..."
+                autocomplete="off"
+            >
+            <button class="send-btn" id="send-btn">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+        const themeIcon = themeToggle.querySelector('i');
+
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        body.setAttribute('data-theme', currentTheme);
+        themeIcon.className = currentTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+
+        themeToggle.addEventListener('click', () => {
+            const theme = body.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+            body.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            themeIcon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+        });
+
+        // Typing Animation
+        const typingTexts = [
+            "Hi! I'm David's AI Bot 👋",
+            "Hello! I'm here to help 🤖",
+            "Hey! Ask me about David 💡",
+            "Welcome! Ready to chat? ⚡",
+            "Hi! Let's talk about David 🚀"
+        ];
+
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingElement = document.getElementById('typing-text');
+
+        function type() {
+            const currentText = typingTexts[textIndex];
+            
+            if (isDeleting) {
+                typingElement.textContent = currentText.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingElement.textContent = currentText.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typeSpeed = isDeleting ? 50 : 100;
+
+            if (!isDeleting && charIndex === currentText.length) {
+                typeSpeed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                textIndex = (textIndex + 1) % typingTexts.length;
+            }
+
+            setTimeout(type, typeSpeed);
+        }
+
+        type();
+
+        // Chat Functionality
+        const chatContainer = document.getElementById('chat-container');
+        const messageInput = document.getElementById('message-input');
+        const sendBtn = document.getElementById('send-btn');
+        const typingIndicator = document.getElementById('typing-indicator');
+
+        // Enhanced Knowledge Base with better keyword matching
+        const davidKnowledge = {
+            skills: {
+                keywords: ['skill', 'technology', 'tech', 'stack', 'language', 'programming', 'code', 'know', 'proficient', 'expertise', 'good at', 'can you do', 'what does david know'],
+                response: "David is skilled in multiple technologies! 💻\n\n✨ Frontend: HTML, CSS, JavaScript, React\n⚙️ Backend: Node.js, Python, Java, C++\n🗄️ Databases: Firebase, PostgreSQL\n🛠️ Tools: Git, Bootstrap\n\nHe specializes in:\n🌐 Web Development\n📱 Mobile Apps\n🎮 Game Development\n🎨 UI/UX Design\n\nWith 2+ years of experience and 50+ completed projects! 🚀"
+            },
+            
+            about: {
+                keywords: ['who', 'about', 'tell me about', 'david', 'yourself', 'background', 'bio', 'profile', 'age', 'from', 'location', 'where'],
+                response: "Let me introduce David Briggs! 👋\n\n🎂 Age: 17 years old\n📍 Location: Abonnema, Rivers State, Nigeria\n📏 Height: 5 feet\n🎓 Education: Secondary school graduate, aspiring Mechanical Engineer\n\n💡 He's a self-taught developer passionate about:\n• Coding & Technology 💻\n• Gaming 🎮\n• Reading 📚\n• Football (Chelsea FC fan!) ⚽\n\nDespite his young age, David has built an impressive portfolio and career in tech! 🌟"
+            },
+            
+            projects: {
+                keywords: ['project', 'portfolio', 'work', 'built', 'created', 'developed', 'made', 'primetime', 'comics', 'examples', 'showcase'],
+                response: "David has created some impressive projects! 🎨\n\n🌟 Featured Projects:\n\n📚 Primetime Comics Platform\n• User authentication & social features\n• Content management system\n• Built with: HTML, CSS, JS, Python, Firebase\n\n🎮 Social Gaming Platform (In Progress)\n• Real-time multiplayer features\n• AI-powered recommendations\n• Payment integration\n• Advanced chat system\n\n💼 Professional Portfolio Website\n• Modern animations\n• Fully responsive design\n• Interactive UI elements\n\n📊 50+ completed projects with 100% client satisfaction! Want to see his work? Ask for contact info! 🚀"
+            },
+            
+            contact: {
+                keywords: ['contact', 'reach', 'email', 'phone', 'call', 'message', 'hire', 'work together', 'collaborate', 'get in touch', 'talk to'],
+                response: "Ready to work with David? Here's how to reach him! 📞\n\n📧 Email: davidbriggd478@gmail.com\n📱 Phone/WhatsApp: +234 902 921 9449\n📍 Location: Abonnema, Rivers State, Nigeria\n\nConnect on social media too! 👇",
+                includeContacts: true
+            },
+            
+            services: {
+                keywords: ['service', 'offer', 'what can you do', 'help with', 'build', 'create', 'design', 'develop', 'cost', 'price', 'rate', 'budget', 'payment'],
+                response: "David offers comprehensive development services! 💼\n\n🎯 Services:\n• Full-Stack Web Development 🌐\n• Mobile App Development 📱\n• Game Development 🎮\n• UI/UX Design 🎨\n• Technical Consultation 💡\n• Website Maintenance 🔧\n\n💰 Pricing:\n• Budget-friendly options\n• Custom quotes based on project\n• Flexible payment plans\n• Range: $500 - $5,000+\n\nInterested? Contact David for a personalized quote! 📊"
+            },
+            
+            experience: {
+                keywords: ['experience', 'years', 'how long', 'background', 'history', 'worked', 'professional', 'clients', 'completed'],
+                response: "David's experience speaks for itself! 💪\n\n⏱️ 2+ years of professional development\n✅ 50+ completed projects\n⭐ 100% client satisfaction rate\n🌍 International client base\n\n📈 Growth:\n• Started as self-taught developer\n• Rapidly expanded skillset\n• Built diverse portfolio\n• Consistently delivers quality work\n\nFrom web apps to mobile games, David has proven expertise across multiple domains! 🚀"
+            },
+            
+            future: {
+                keywords: ['future', 'upcoming', 'coming soon', 'next', 'working on', 'building', 'waitlist', 'black hole', 'cavicord', 'reva', 'world engine'],
+                response: "David is building the FUTURE! 🔮\n\n🚀 Upcoming Projects:\n\n🗄️ Black Hole Data Generator\n• Revolutionary data generation tool\n• For developers & data scientists\n\n❤️ Cavicord Health App\n• AI-powered health platform\n• Transforming healthcare technology\n\n🔧 Git Management System\n• Enhanced developer collaboration\n• Streamlined version control\n\n🌍 World Engine\n• Next-gen internet infrastructure\n• Powering modern web applications\n\n📱 Reva Social Platform\n• Modern social networking\n• Cutting-edge features\n\nWant early access? Join the waitlist! Contact David now! 🎯"
+            },
+            
+            hobbies: {
+                keywords: ['hobby', 'interest', 'like', 'enjoy', 'fun', 'free time', 'gaming', 'game', 'football', 'soccer', 'chelsea', 'reading', 'books'],
+                response: "When David's not coding, he's living life! 🎉\n\n🎮 Gaming\n• Passionate gamer\n• Loves various game genres\n• Even builds his own games!\n\n⚽ Football\n• Die-hard Chelsea FC supporter 💙\n• Follows matches regularly\n• Plays when he can\n\n📚 Reading\n• Avid reader\n• Tech books & fiction\n• Always learning something new\n\nHis diverse interests fuel his creativity in development! 🌟"
+            },
+
+            availability: {
+                keywords: ['available', 'free', 'busy', 'when', 'timeline', 'deadline', 'urgent', 'schedule', 'start'],
+                response: "Good news! David is AVAILABLE for new projects! 🎉\n\n⚡ Timeline Options:\n• Urgent (1-2 weeks)\n• Soon (2-4 weeks)\n• Flexible (1-2+ months)\n\n✅ Currently Accepting:\n• Freelance projects\n• Long-term contracts\n• Consultation work\n• Collaborative ventures\n\nReady to start? Let's discuss your project timeline! Contact David today! 📅"
+            },
+
+            trust: {
+                keywords: ['trust', 'reliable', 'dependable', 'honest', 'legitimate', 'legit', 'real', 'scam', 'fake', 'reputation', 'trustworthy', 'credible', 'professional'],
+                response: "Absolutely! David is trustworthy and reliable! 💯\n\n✅ Proven Track Record:\n• 2+ years professional experience\n• 50+ completed projects\n• 100% client satisfaction rate\n• Zero complaints or disputes\n\n🌟 Why Trust David:\n• Delivers on promises & deadlines ⏰\n• Clear communication throughout 💬\n• Professional work ethic 👔\n• Transparent pricing 💰\n• Real portfolio & verifiable work 📊\n• Active on GitHub & social media 🌐\n\n⭐ Client Testimonials:\n\"David transformed our vision into reality with exceptional skill!\" - Sarah M.\n\n\"Working with David was an absolute pleasure!\" - James C.\n\nYou can verify his work on GitHub and reach out to discuss your project! He's a genuine, talented developer! 🚀"
+            }
+        };
+
+        // Improved response matching with scoring system
+        function findBestResponse(message) {
+            const lowerMessage = message.toLowerCase().trim();
+            
+            // Handle greetings
+            const greetings = ['hello', 'hi', 'hey', 'good morning', 'good afternoon', 'good evening', 'greetings', 'howdy', 'sup', "what's up", 'yo'];
+            if (greetings.some(g => lowerMessage === g || lowerMessage.startsWith(g + ' ') || lowerMessage.startsWith(g + ','))) {
+                return {
+                    response: "Hello! 👋 Welcome! I'm David's AI assistant. I can tell you about:\n\n• His skills & technologies\n• Projects & portfolio\n• How to contact him\n• His background & experience\n• Services he offers\n• Upcoming projects\n\nWhat would you like to know? 😊",
+                    includeContacts: false
+                };
+            }
+
+            // Handle thanks
+            if (lowerMessage.includes('thank') || lowerMessage.includes('thanks') || lowerMessage.includes('appreciate')) {
+                return {
+                    response: "You're very welcome! 😊 Happy to help! Feel free to ask me anything else about David's work, skills, or projects! 💬",
+                    includeContacts: false
+                };
+            }
+
+            // Score each category based on keyword matches
+            let bestMatch = null;
+            let highestScore = 0;
+
+            for (const [category, data] of Object.entries(davidKnowledge)) {
+                let score = 0;
+                
+                // Count how many keywords match
+                for (const keyword of data.keywords) {
+                    if (lowerMessage.includes(keyword)) {
+                        // Longer keyword matches get higher scores
+                        score += keyword.length;
+                        
+                        // Exact word boundary matches get bonus points
+                        const regex = new RegExp('\\b' + keyword + '\\b', 'i');
+                        if (regex.test(lowerMessage)) {
+                            score += 5;
+                        }
+                    }
+                }
+
+                if (score > highestScore) {
+                    highestScore = score;
+                    bestMatch = data;
+                }
+            }
+
+            // If we found a good match (score > 0), return it
+            if (bestMatch && highestScore > 0) {
+                return {
+                    response: bestMatch.response,
+                    includeContacts: bestMatch.includeContacts || false
+                };
+            }
+
+            // Fallback responses for unmatched queries
+            const fallbacks = [
+                "I'm not sure about that specific question! 🤔\n\nBut I can help you with:\n• David's skills & technologies 💻\n• His projects & portfolio 🎨\n• Contact information 📞\n• Services he offers 💼\n• His background & experience 📚\n\nWhat would you like to know? 😊",
+                "Hmm, I don't have information on that! 😅\n\nI specialize in answering questions about:\n✨ David's technical skills\n🚀 His projects and work\n📧 How to contact him\n💡 Services he provides\n🎯 His experience & achievements\n\nTry asking about any of these! 💬",
+                "That's outside my knowledge base! 🙈\n\nI'm designed to help with questions about:\n• David Briggs' skills\n• His development projects\n• Contact & collaboration\n• His services & rates\n• Background & experience\n\nWhat interests you most? 🌟"
+            ];
+
+            return {
+                response: fallbacks[Math.floor(Math.random() * fallbacks.length)],
+                includeContacts: false
+            };
+        }
+
+        // Get current time
+        function getCurrentTime() {
+            const now = new Date();
+            return now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        // Add message to chat
+        function addMessage(content, isUser = false, includeContacts = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
+            
+            let avatarIcon = isUser ? '<i class="fas fa-user"></i>' : '<i class="fas fa-robot"></i>';
+            
+            let contactsHTML = '';
+            if (includeContacts) {
+                contactsHTML = `
+                    <div class="contact-links">
+                        <a href="mailto:davidbriggd478@gmail.com" class="contact-link email" target="_blank" title="Email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                        <a href="https://www.facebook.com/profile.php?id=100089440026395" class="contact-link facebook" target="_blank" title="Facebook">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="https://wa.me/2347031932145" class="contact-link whatsapp" target="_blank" title="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="https://github.com/Dav-123" class="contact-link github" target="_blank" title="GitHub">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                `;
+            }
+            
+            messageDiv.innerHTML = `
+                <div class="message-avatar">
+                    ${avatarIcon}
+                </div>
+                <div class="message-content">
+                    ${content.replace(/\n/g, '<br>')}
+                    ${contactsHTML}
+                    <div class="message-time">${getCurrentTime()}</div>
+                </div>
+            `;
+            
+            chatContainer.appendChild(messageDiv);
+            scrollToBottom();
+        }
+
+        // Scroll to bottom - IMPROVED for mobile
+        function scrollToBottom() {
+            setTimeout(() => {
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }, 50);
+        }
+
+        // Show typing indicator
+        function showTyping() {
+            typingIndicator.classList.add('active');
+            scrollToBottom();
+        }
+
+        // Hide typing indicator
+        function hideTyping() {
+            typingIndicator.classList.remove('active');
+        }
+
+        // Send message
+        function sendMessage() {
+            const message = messageInput.value.trim();
+            if (message === '') return;
+
+            // Add user message
+            addMessage(message, true);
+            messageInput.value = '';
+            sendBtn.disabled = true;
+
+            // Show typing indicator
+            showTyping();
+
+            // Simulate bot thinking (1.5 seconds)
+            setTimeout(() => {
+                hideTyping();
+                
+                // Get bot response
+                const { response, includeContacts } = findBestResponse(message);
+                addMessage(response, false, includeContacts);
+                
+                sendBtn.disabled = false;
+                messageInput.focus();
+            }, 1500);
+        }
+
+        // Event listeners
+        sendBtn.addEventListener('click', sendMessage);
+
+        messageInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Quick suggestions
+        document.querySelectorAll('.suggestion-chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                messageInput.value = chip.textContent;
+                sendMessage();
+            });
+        });
+
+        // Go back function
+        function goBack() {
+            window.location.href = 'portfolio.html'; // Change to your portfolio filename
+        }
+
+        // Initial greeting with slight delay
+        setTimeout(() => {
+            addMessage("👋 Hello! I'm David's AI assistant!\n\nI'm here to help you learn about:\n• David's skills & technologies 💻\n• His amazing projects 🎨\n• How to contact him 📞\n• Services he offers 💼\n• His background & experience 📚\n\nWhat would you like to know? Feel free to ask anything! 😊", false);
+        }, 500);
+
+        // Focus on input
+        messageInput.focus();
+    </script>
+</body>
+</html>
+
